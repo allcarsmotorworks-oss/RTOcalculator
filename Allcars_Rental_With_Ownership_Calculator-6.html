@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Allcars Rental + Ownership Calculator</title>
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 850px;
+      margin: 40px auto;
+      padding: 20px;
+      background: #111111;
+      color: #fff;
+      line-height: 1.55;
+    }
+
+    .container {
+      background: #1a1a1a;
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.6);
+      border: 1px solid #d4af37;
+    }
+
+    h1 {
+      color: #d4af37;
+      text-align: center;
+      margin-bottom: 5px;
+      font-size: 28px;
+      letter-spacing: 0.4px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #d4af37;
+      margin-bottom: 30px;
+      font-size: 17px;
+    }
+
+    h2 {
+      color: #d4af37;
+      font-size: 19px;
+      margin-top: 25px;
+      margin-bottom: 8px;
+      border-bottom: 2px solid #d4af37;
+      padding-bottom: 6px;
+    }
+
+    h3 {
+      color: #d4af37;
+      font-size: 17px;
+      margin-top: 24px;
+      margin-bottom: 8px;
+    }
+
+    .section-note {
+      font-size: 14.5px;
+      color: #ccc;
+      margin-bottom: 15px;
+    }
+
+    .input-group {
+      margin-bottom: 18px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 6px;
+      font-weight: bold;
+      color: #d4af37;
+    }
+
+    .helper-text {
+      font-size: 13px;
+      color: #aaa;
+      margin-top: 4px;
+    }
+
+    select, input {
+      width: 100%;
+      padding: 12px;
+      font-size: 16px;
+      border: 1px solid #d4af37;
+      border-radius: 6px;
+      background: #222;
+      color: white;
+      outline: none;
+    }
+
+    select:focus, input:focus {
+      border-color: #f2d16b;
+      box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.18);
+    }
+
+    .result-group, .info-section {
+      background: #222;
+      padding: 20px;
+      border-radius: 8px;
+      margin-top: 25px;
+      border: 1px solid #d4af37;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background-color: #d4af37;
+      color: black;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+
+    button:hover {
+      background-color: #c9a227;
+    }
+
+    .result p {
+      margin: 10px 0;
+      font-size: 16.5px;
+      color: #fff;
+    }
+
+    .total {
+      font-size: 22px !important;
+      font-weight: bold;
+      color: #d4af37 !important;
+      margin-top: 15px;
+    }
+
+    .fixed {
+      background: #2a2a2a;
+      cursor: not-allowed;
+    }
+
+    option:disabled {
+      color: #888;
+      font-style: italic;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      color: #fff;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    th, td {
+      border: 1px solid #d4af37;
+      padding: 11px;
+      text-align: left;
+    }
+
+    th {
+      background: #2a2a2a;
+      color: #d4af37;
+    }
+
+    ul, ol {
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .highlight-box {
+      background: #1a1a1a;
+      border-left: 4px solid #d4af37;
+      padding: 14px 16px;
+      margin: 16px 0;
+      border-radius: 6px;
+    }
+
+    .client-note {
+      color: #ddd;
+      margin-top: 8px;
+    }
+
+    .footer-note {
+      text-align: center;
+      color: #aaa;
+      font-size: 13px;
+      margin-top: 28px;
+      border-top: 1px solid rgba(212, 175, 55, 0.4);
+      padding-top: 16px;
+    }
+
+    @media (max-width: 650px) {
+      body {
+        margin: 0;
+        padding: 12px;
+      }
+
+      .container {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      h2 {
+        font-size: 17px;
+      }
+
+      th, td {
+        font-size: 14px;
+        padding: 9px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>Allcars Rental Services</h1>
+  <p class="subtitle">Rental + Ownership Calculator</p>
+
+  <h2>1. Vehicle Selection</h2>
+  <p class="section-note">Select the vehicle you would like to own.</p>
+
+  <div class="input-group">
+    <label for="carType">Vehicle Details</label>
+    <select id="carType">
+      <option value="297000" selected>2026 Toyota Vitz 1.0, Manual</option>
+      <option value="0" disabled>2006 Suzuki Celerio, Automatic (POE)</option>
+    </select>
+  </div>
+
+  <div class="input-group">
+    <label for="mileageAtRental">Mileage at Initial Rental</label>
+    <input type="text" id="mileageAtRental" value="7097" readonly class="fixed">
+  </div>
+
+  <div class="input-group">
+    <label for="sellingPrice">Price (E)</label>
+    <input type="text" id="sellingPrice" value="297000" readonly class="fixed">
+  </div>
+
+  <h2>2. Rental Summary</h2>
+  <p class="section-note"><strong>Note:</strong> The number of cars your organization rents affects the rental rate. The more cars you rent, the lower the daily rate per car becomes.</p>
+
+  <div class="input-group">
+    <label for="numCars">Number of Cars Currently Rented</label>
+    <select id="numCars">
+      <option value="1">1 Car</option>
+      <option value="2">2 Cars</option>
+      <option value="3" selected>3 Cars</option>
+      <option value="4">4 Cars</option>
+      <option value="5">5 Cars</option>
+    </select>
+  </div>
+
+  <div class="input-group">
+    <label for="dailyRatePerCar">Daily Rate per Car (E)</label>
+    <input type="text" id="dailyRatePerCar" value="450" readonly class="fixed">
+  </div>
+
+  <div class="input-group">
+    <label for="totalMonthlyRental">Full Monthly Rental - Total (E)</label>
+    <input type="text" id="totalMonthlyRental" value="13500" readonly class="fixed">
+  </div>
+
+  <h2>3. Ownership Parameters</h2>
+  <p class="section-note"><strong>Important:</strong> The more deposit you pay, the lower your monthly rental becomes. A higher deposit also reduces your overall total payment.</p>
+
+  <div class="input-group">
+    <label for="deposit">Deposit Amount (E)</label>
+    <select id="deposit">
+      <option value="50000" selected>E50,000</option>
+      <option value="60000">E60,000</option>
+      <option value="70000">E70,000</option>
+      <option value="80000">E80,000</option>
+      <option value="90000">E90,000</option>
+      <option value="100000">E100,000</option>
+    </select>
+  </div>
+
+  <div class="input-group">
+    <label for="months">Number of Months</label>
+    <select id="months"></select>
+    <p class="helper-text">Choose how long you want to pay for the vehicle.</p>
+  </div>
+
+  <button onclick="calculate()">Calculate</button>
+
+  <div class="result-group">
+    <h2>4. Your Results</h2>
+    <div class="result">
+      <p><strong>Your Rental Discount:</strong> <span id="rentalPercent">55</span>%</p>
+      <p><strong>Reduced Rental per Month:</strong> E <span id="reducedRental">7012.50</span></p>
+      <p><strong>Monthly Ownership Payment:</strong> E <span id="monthlyOwnership">36166.67</span></p>
+      <p><strong>Total Reduced Rental (over period):</strong> E <span id="totalReducedRental">42075.00</span></p>
+      <p class="total"><strong>Total Amount You Will Pay:</strong> E <span id="grandTotal">339075.00</span></p>
+    </div>
+  </div>
+
+  <div class="info-section">
+    <h2>Section B: Rental With Ownership – Explained</h2>
+
+    <p><strong>Dear Valued Client,</strong></p>
+    <p>Thank you for your interest in our Rental with Ownership arrangement. This document explains in simple terms how the plan works.</p>
+
+    <h3>1. Normal Rental Phase (Pure Rental)</h3>
+    <p>Before you start the ownership process, you are on a <strong>pure rental arrangement</strong>. You pay the full monthly rental based on the total number of vehicles your organization is currently renting from Allcars.</p>
+
+    <p>The daily rental rates are as follows:</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th># of Cars</th>
+          <th>Daily Rate / Vehicle</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1 Vehicle</td><td>E495</td></tr>
+        <tr><td>2 Vehicles</td><td>E475</td></tr>
+        <tr><td>3 Vehicles</td><td>E450</td></tr>
+        <tr><td>4 Vehicles</td><td>E425</td></tr>
+        <tr><td>5 Vehicles</td><td>E395</td></tr>
+      </tbody>
+    </table>
+
+    <p><strong>Note:</strong> The more vehicles you rent from Allcars, the lower the daily rate per vehicle becomes.</p>
+
+    <h3>2. Starting the Ownership Journey</h3>
+    <p>When you are ready to own a vehicle, you pay a <strong>deposit</strong> on the specific vehicle you want to purchase.</p>
+    <p>From the moment you pay the deposit, your rental on <strong>that specific vehicle</strong> is reduced. The higher the deposit you pay, the bigger the discount on your rental.</p>
+
+    <div class="highlight-box">
+      <strong>Example:</strong><br>
+      If you are currently renting <strong>3 vehicles</strong>, your daily rental rate is <strong>E450</strong> per vehicle. If you pay <strong>E100,000</strong> as a deposit on one vehicle, your rental on that vehicle will be reduced by <strong>50%</strong>, bringing it down to <strong>E225</strong> per day.
+    </div>
+
+    <h3>3. Your Monthly Payments After Deposit</h3>
+    <p>After paying the deposit, you will pay <strong>two separate amounts</strong> every month:</p>
+    <ul>
+      <li><strong>Reduced Rental</strong> – Your discounted rental for using the vehicle.</li>
+      <li><strong>Ownership Payment</strong> – This amount goes towards buying the vehicle.</li>
+    </ul>
+
+    <h3>4. How Your Ownership Payments Are Used</h3>
+    <p>The money you pay towards ownership is applied in the following order:</p>
+    <ol>
+      <li>First, we recover the initial deposit we paid to the bank when we bought the vehicle, plus any instalments we have already paid.</li>
+      <li>Second, we settle the remaining balance with the bank to clear the vehicle.</li>
+      <li>Third, we take our profit.</li>
+    </ol>
+
+    <h3>5. When Everything is Paid</h3>
+    <p>Once the full purchase price of the vehicle is paid:</p>
+    <ul>
+      <li>Your rental on that vehicle stops immediately.</li>
+      <li>We clear the vehicle from the bank.</li>
+      <li>The vehicle is transferred into your name.</li>
+    </ul>
+
+    <h3>How to Get the Best Value</h3>
+    <p>There are <strong>three key decisions</strong> that will affect your monthly payments and total cost:</p>
+    <ol>
+      <li><strong>How many cars you are currently renting from Allcars</strong><br>The more cars you rent, the lower the daily rate used for the vehicle you want to buy.</li>
+      <li><strong>How much deposit you are willing to pay</strong><br>The higher the deposit, the lower your monthly rental and monthly ownership payment. It also reduces your overall total cost.</li>
+      <li><strong>How many months you want to spread the ownership payments over</strong><br>Choosing a longer payment period reduces your monthly ownership payment. Choosing a shorter payment period increases your monthly ownership payment but reduces your overall total cost.</li>
+    </ol>
+
+    <div class="highlight-box">
+      <strong>Recommendation:</strong><br>
+      Use the calculator above to compare different combinations and choose the option that best suits your cash flow and long-term goals.
+    </div>
+
+    <h3>Important Points to Understand</h3>
+
+    <p><strong>Client Decisions & Benefits:</strong></p>
+    <ul>
+      <li>You can only buy <strong>one vehicle at a time</strong>.</li>
+      <li>The rental rate used for the vehicle you want to buy depends on how many vehicles your organization is currently renting from Allcars.</li>
+      <li>The higher the deposit you pay, the bigger the discount on your rental and the lower your ownership payments will be.</li>
+    </ul>
+
+    <p><strong>Terms, Risks & Consequences:</strong></p>
+    <ul>
+      <li>If you finish paying early, your rental stops as soon as the vehicle is paid off.</li>
+      <li>If you stop paying before completing ownership, Allcars reserves the right to charge you the full rental amount for the period you received the reduced rental.</li>
+      <li>An <strong>administration fee of 5%</strong> of the total amount paid will be retained by Allcars.</li>
+      <li>Any balance remaining after deductions will be refunded to you <strong>without interest</strong>.</li>
+    </ul>
+
+    <h3>Try the Calculator</h3>
+    <p>The interactive calculator above helps you see exactly how the numbers work. You can test different deposit amounts and different payment periods to see your monthly payments and total cost.</p>
+
+    <p class="client-note"><strong>How to Access the Calculator:</strong></p>
+    <ol>
+      <li>Go to: <strong>https://codepen.io/pen</strong></li>
+      <li>Click on <strong>Log In</strong> at the top right.</li>
+      <li>Use the provided Allcars Calculator login details.</li>
+      <li>Open the pen titled <strong>“Allcars Calculator”</strong>.</li>
+    </ol>
+  </div>
+
+  <p class="footer-note">Allcars Rental Services • Rental With Ownership Calculator</p>
+</div>
+
+<script>
+  function populateMonths() {
+    const monthsSelect = document.getElementById('months');
+    monthsSelect.innerHTML = '';
+
+    for (let i = 1; i <= 60; i++) {
+      const option = document.createElement('option');
+      option.value = i;
+      option.textContent = i + (i === 1 ? ' month' : ' months');
+      if (i === 2) option.selected = true;
+      monthsSelect.appendChild(option);
+    }
+  }
+
+  document.getElementById('carType').addEventListener('change', function() {
+    const value = this.value;
+    if (value === '297000') {
+      document.getElementById('sellingPrice').value = '297000';
+      document.getElementById('mileageAtRental').value = '7097';
+    } else {
+      document.getElementById('sellingPrice').value = '0';
+      document.getElementById('mileageAtRental').value = '0';
+    }
+  });
+
+  document.getElementById('numCars').addEventListener('change', function() {
+    const numCars = parseInt(this.value);
+    let dailyRate = 0;
+    let totalMonthly = 0;
+
+    if (numCars === 1) { dailyRate = 495; totalMonthly = 14850; }
+    else if (numCars === 2) { dailyRate = 475; totalMonthly = 14250; }
+    else if (numCars === 3) { dailyRate = 450; totalMonthly = 13500; }
+    else if (numCars === 4) { dailyRate = 425; totalMonthly = 12750; }
+    else if (numCars === 5) { dailyRate = 395; totalMonthly = 11850; }
+
+    document.getElementById('dailyRatePerCar').value = dailyRate;
+    document.getElementById('totalMonthlyRental').value = totalMonthly;
+    calculate();
+  });
+
+  document.getElementById('deposit').addEventListener('change', calculate);
+  document.getElementById('months').addEventListener('change', calculate);
+
+  function calculate() {
+    const totalMonthlyRental = parseFloat(document.getElementById('totalMonthlyRental').value);
+    const deposit = parseFloat(document.getElementById('deposit').value) || 0;
+    const months = parseInt(document.getElementById('months').value) || 1;
+    const sellingPrice = parseFloat(document.getElementById('sellingPrice').value);
+
+    if (sellingPrice === 0) {
+      alert('This vehicle option is currently not available.');
+      return;
+    }
+
+    let rentalPercent = 75;
+    if (deposit >= 100000) rentalPercent = 50;
+    else if (deposit >= 90000) rentalPercent = 52;
+    else if (deposit >= 80000) rentalPercent = 55;
+    else if (deposit >= 70000) rentalPercent = 58;
+    else if (deposit >= 60000) rentalPercent = 60;
+    else if (deposit >= 50000) rentalPercent = 63;
+
+    const balance = sellingPrice - deposit;
+    const monthlyOwnership = balance / months;
+    const reducedRentalTotal = totalMonthlyRental * (rentalPercent / 100);
+    const totalReducedRental = reducedRentalTotal * months;
+    const grandTotal = sellingPrice + totalReducedRental;
+
+    document.getElementById('rentalPercent').innerText = rentalPercent;
+    document.getElementById('reducedRental').innerText = reducedRentalTotal.toFixed(2);
+    document.getElementById('monthlyOwnership').innerText = monthlyOwnership.toFixed(2);
+    document.getElementById('totalReducedRental').innerText = totalReducedRental.toFixed(2);
+    document.getElementById('grandTotal').innerText = grandTotal.toFixed(2);
+  }
+
+  window.onload = function() {
+    populateMonths();
+    calculate();
+  };
+</script>
+
+</body>
+</html>
